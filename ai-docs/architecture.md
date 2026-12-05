@@ -2,10 +2,11 @@
 
 ## Overview
 
-A minimal server-rendered site: Express serves one EJS page and a
-generated PDF, both fed by JSON content loaded once at startup. There is
-no database and no client-side data fetching — the content is baked into
-the process memory at boot.
+A minimal server-rendered site: Express serves one EJS page, a
+generated PDF and a read-only JSON REST API, all fed by JSON content
+loaded once at startup. There is no database and the page itself does no
+client-side data fetching — the content is baked into the process memory
+at boot. The API exists for an external (mobile) client.
 
 ## Startup flow
 
@@ -19,9 +20,16 @@ the process memory at boot.
      contact fields (via `lib/contacts.js`), and `structuredData` (JSON-LD),
    - returns `{ author, skills, works, educations, categories, manifest }`.
 3. `index.js` builds the `/llms.txt` body once (`llmsTxt.build(data)`),
-   wires middleware (`compression`, `express-minify`, `serve-static` on
-   `public/` with custom cache headers, `express-robots-txt`) and registers
-   routes.
+   sets `trust proxy` (so `req.protocol` is `https` behind Render), wires
+   middleware in this order and registers routes:
+   1. security headers (nosniff, SAMEORIGIN, Referrer-Policy, HSTS),
+   2. `compression()` (gzip),
+   3. `/api-docs` → `swaggerAuth` + Swagger UI (mounted **before** minify —
+      see features.md §10),
+   4. `express-minify`,
+   5. `serve-static` on `public/` (183d max-age, HTML 1h),
+   6. `express-robots-txt`,
+   7. routes, then `/api` CORS/no-store middleware + API routes, then 404.
 4. Listens on `process.env.PORT || 6000`.
 
 All of this happens once. Requests never re-read the filesystem for
@@ -39,6 +47,13 @@ content (the only per-request file-ish work is building the PDF buffer).
 - `GET /manifest*` → sends `data.manifest` as `application/json`.
 - `GET /llms.txt` → sends the prebuilt `llmsTxtBody` as `text/plain`.
 - `GET /sitemap*` → sends `sitemap.xml`.
+- `GET /api/*` → JSON from the in-memory `data`. Relative image/PDF paths
+  become absolute via `absUrl(req, p)` (uses `req.protocol` + host);
+  `works`/`educations` are deep-copied before rewriting so the shared data
+  is never mutated. `/api/author` whitelists fields (no raw contacts).
+- `GET /api-docs`, `/api/openapi.json` → spec from `openapi.js`, guarded by
+  `swaggerAuth` (Basic Auth, timing-safe compare) only when
+  `SWAGGER_PASSWORD` is set.
 - Fallthrough middleware → logs the URL and renders `error404`.
 
 The rendered page also lazy-loads the Yandex Maps SDK: an inline
@@ -59,7 +74,6 @@ is still loaded once and served from memory.
 Server-side rendering is cheap here; load time is dominated by front-end
 assets, not the Node layer. A perf pass already removed dead analytics
 (`ga.js`) and jwplayer, lazy-loaded Yandex Maps, and optimized the served
-JPEGs (~30%). The **biggest remaining lever is the theme CSS**
-(`materialize.min.css` 172 KB + `animate.min.css` 53 KB via PurgeCSS) —
-currently blocked by the "don't edit CSS" constraint. See features.md §7
-and CLAUDE.md → follow-ups.
+JPEGs (~30%), and PurgeCSS later cut ~130 KB of framework CSS
+(features.md §7, §9). Remaining lever: font subsetting (CLAUDE.md →
+follow-ups).

@@ -211,3 +211,38 @@ Result: Accessibility 82→92, color-contrast passes, render-blocking CSS
 ~130 KB lighter. Remaining (not done): font subsetting, and the
 `crawlable-anchors`/`list` items that come from theme JS at runtime (not
 safely fixable without reworking the theme).
+
+## 10. Read-only REST API + Swagger UI
+
+Added for a mobile/external client (PR #1, `feature/rest-api-swagger`,
+merged into `master`).
+
+- **Endpoints** (`index.js`): `/api/author`, `/api/skills`,
+  `/api/educations`, `/api/categories`, `/api/works`, `/api/projects`
+  (flat list of enabled projects with `company`, optional
+  `?category=category-20` filter). Reuses the already-loaded `data` — no
+  new data files.
+- **Absolute URLs** for images/PDFs via `absUrl()`; this is why
+  `app.set('trust proxy', true)` was added (Render terminates TLS).
+- **CORS `*`** + `Cache-Control: no-store` on all `/api/*`; OPTIONS → 204.
+- **Contacts:** `/api/author` returns only `phoneMasked`/`emailMasked`
+  (decided when merging with master's anti-scraping work) plus
+  `experienceYears` and `myStory`.
+- **Docs:** OpenAPI 3.0.3 spec in `openapi.js`, raw at
+  `/api/openapi.json`, rendered by `swagger-ui-express` at `/api-docs`.
+  Update the spec whenever a route/response shape changes.
+- **Hang fix:** `swagger-ui-bundle.js` (~1.6 MB, already minified) was
+  re-minified by `express-minify` with uglify-js on every request and
+  timed out (120 s+) on Render. Fix: mount `/api-docs` between
+  `compression()` and `minify()` — gzip still applies (~451 KB), minify
+  never sees it. Don't move it below `minify()`.
+- **Basic Auth on the docs only** (`swaggerAuth`): enabled when
+  `SWAGGER_PASSWORD` is set (`SWAGGER_USER` defaults to `admin`),
+  credentials compared with `crypto.timingSafeEqual`. Unset → docs open
+  (local dev unaffected). The data endpoints stay public.
+
+## 11. Dependency security (second pass)
+
+`npm audit fix` again → 0 vulnerabilities: patch bumps only, lockfile
+only (express 4.22.3 with patched qs, compression 1.8.2, proxy-addr
+2.0.8 — was critical, body-parser 1.20.9, brace-expansion).
