@@ -9,6 +9,20 @@
     "primary_functions": "Primary functions: Design and implementation of it-products.",
     "projects": [{
         "enable": true,
+        "name": "• DeepScope - Web People Search",
+        "title": "DeepScope - Web People Search",
+        "content": "DeepScope - AI people search by name! Public web data, photos, social profiles and sources in one AI summary.",
+        "image_main": "images/projects/aiby_deepscope_main.jpg",
+        "demo_link": "https://play.google.com/store/apps/details?id=ai.search.engine.browser",
+        "image_all": "images/projects/aiby_deepscope_all.jpg",
+        "category": [
+          "category-2",
+          "category-3",
+          "category-20"
+        ]
+      },
+      {
+        "enable": true,
         "name": "• DramaBay - Short Drama Series",
         "title": "DramaBay - Short Drama Series",
         "content": "DramaBay - short drama series with 1-minute vertical episodes! Daily rewards and coins to unlock exclusive shows.",
