@@ -9,6 +9,20 @@
     "primary_functions": "Primary functions: Design and implementation of it-products.",
     "projects": [{
         "enable": true,
+        "name": "• DramaBay - Short Drama Series",
+        "title": "DramaBay - Short Drama Series",
+        "content": "DramaBay - short drama series with 1-minute vertical episodes! Daily rewards and coins to unlock exclusive shows.",
+        "image_main": "images/projects/aiby_dramabay_main.jpg",
+        "demo_link": "https://play.google.com/store/apps/details?id=drama.shorts.reel.short.story.tv.films.movies",
+        "image_all": "images/projects/aiby_dramabay_all.jpg",
+        "category": [
+          "category-2",
+          "category-4",
+          "category-20"
+        ]
+      },
+      {
+        "enable": true,
         "name": "• Inscope - AI Search & Browser",
         "title": "Inscope - AI Search & Browser",
         "content": "Inscope - fast search with AI models!",
