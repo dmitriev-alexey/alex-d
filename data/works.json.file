@@ -9,6 +9,21 @@
     "primary_functions": "Primary functions: Design and implementation of it-products.",
     "projects": [{
         "enable": true,
+        "name": "• Coin ID - Coin Identifier",
+        "title": "Coin ID - Coin Identifier",
+        "content": "Coin ID - identify coins by photo with AI! Live value, coin grading, collections, metal spot prices and Coin ID Academy.",
+        "image_main": "images/projects/aiby_coin_id_main.jpg",
+        "demo_link": "https://play.google.com/store/apps/details?id=coin.identifier",
+        "image_all": "images/projects/aiby_coin_id_all.jpg",
+        "category": [
+          "category-2",
+          "category-3",
+          "category-8",
+          "category-20"
+        ]
+      },
+      {
+        "enable": true,
         "name": "• DeepScope - Web People Search",
         "title": "DeepScope - Web People Search",
         "content": "DeepScope - AI people search by name! Public web data, photos, social profiles and sources in one AI summary.",
