@@ -9,6 +9,21 @@
     "primary_functions": "Primary functions: Design and implementation of it-products.",
     "projects": [{
         "enable": true,
+        "name": "• Chaser TCG Card Scanner",
+        "title": "Chaser TCG Card Scanner",
+        "content": "Chaser - scan trading cards (Pokemon, One Piece, Magic: The Gathering, Yu-Gi-Oh! and more) with AI! Live market prices, portfolio value tracking and set collections.",
+        "image_main": "images/projects/aiby_chaser_main.jpg",
+        "demo_link": "https://play.google.com/store/apps/details?id=tcg.card.scanner.pokemon.value.collector",
+        "image_all": "images/projects/aiby_chaser_all.jpg",
+        "category": [
+          "category-2",
+          "category-3",
+          "category-20",
+          "category-30"
+        ]
+      },
+      {
+        "enable": true,
         "name": "• Coin ID - Coin Identifier",
         "title": "Coin ID - Coin Identifier",
         "content": "Coin ID - identify coins by photo with AI! Live value, coin grading, collections, metal spot prices and Coin ID Academy.",
