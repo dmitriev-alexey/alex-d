@@ -95,7 +95,10 @@ Render under Environment.
   JSON-LD, no contacts) for the page head.
 - **Don't hand-edit the theme CSS** (`public/assets/css/*`, `libs/*`).
   Site-specific styles/overrides live in the small `contact-protect.css` /
-  `a11y.css` (loaded last). The framework files (`materialize.min.css`,
+  `stack.css` / `a11y.css` (loaded last). `stack.css` also pins the skill
+  slider arrows (`#skill .skl-ctrl { top: 387px }` on ≥992px — the theme
+  positions them in % of the section height, which grew with the chips) and
+  bottom-anchors the bar labels so two-line names don't hit the dot. The framework files (`materialize.min.css`,
   `animate.min.css`, `bootstrap.css`, `font-awesome.min.css`) are now
   **PurgeCSS-processed** (unused selectors stripped) — if the markup gains
   new classes, re-run PurgeCSS (scan `templates/*.ejs` + all JS, safelist
@@ -153,9 +156,8 @@ phone example in the OpenAPI `Author` schema.
 
 ## Open follow-ups (not done)
 
-- **Visual pass (agreed, not done):** stack chips under the skill bars
-  (currently plain text under "My Story"), `<strong>` group labels render
-  unbolded in the theme; theme logo still says "MAFIBAND".
+- **Visual pass, remaining:** theme logo still says "MAFIBAND". (Stack
+  chips under the skill bars are done — `public/assets/css/stack.css`.)
 - Missing data to ask about: `period` for recent AIBY projects, `tech` for
   WarInform / Cloudlet / Fortune Telling.
 - Font subsetting (unused Roboto weights, big SVG icon-font fallbacks).

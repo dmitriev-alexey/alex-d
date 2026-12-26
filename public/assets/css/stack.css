@@ -1,0 +1,110 @@
+/*
+ * Tech stack chips under the skill bars (#skill .stack-block).
+ * Site-specific styles - the theme CSS is untouched. Colours follow the
+ * theme: slate #37474F text, cyan #00bcd4 accent.
+ */
+
+.stack-block {
+    margin-top: 40px;
+    padding-top: 36px;
+    border-top: 1px solid #e0e6e8;
+}
+
+.stack-heading {
+    margin: 0 0 28px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #37474F;
+}
+
+.stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px 40px;
+}
+
+.stack-group-title {
+    margin: 0 0 12px;
+    padding-left: 10px;
+    border-left: 3px solid #00bcd4;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #37474F;
+}
+
+.stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stack-chip {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 18px;
+    color: #37474F;
+    background: #fff;
+    border: 1px solid #cfd8dc;
+    border-radius: 16px;
+    transition: border-color .2s, color .2s;
+}
+
+.stack-chip:hover {
+    border-color: #00bcd4;
+    color: #00838f;
+}
+
+/* "Earlier experience" - kept, but visually secondary to the current stack. */
+.stack-group--past .stack-group-title {
+    border-left-color: #b0bec5;
+    color: #607d8b;
+}
+
+.stack-group--past .stack-chip {
+    color: #607d8b;
+    background: transparent;
+    border-style: dashed;
+}
+
+/* Skill bar labels: anchor them by their bottom edge so two-line names
+   ("Kotlin Multiplatform") grow upwards instead of running into the
+   connector dot (the theme anchors them by the top). */
+#skill .skill-title {
+    top: auto;
+    bottom: 82px;
+}
+
+/* Desktop: the slider arrows are absolutely positioned in % of the section
+   height; pin them where they were before the stack block made it taller. */
+@media only screen and (min-width: 992px) {
+    #skill .skl-ctrl {
+        top: 387px;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .stack-block {
+        margin-top: 30px;
+        padding-top: 30px;
+    }
+}
+
+@media only screen and (max-width: 479px) {
+    .stack-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .stack-heading {
+        font-size: 18px;
+    }
+}

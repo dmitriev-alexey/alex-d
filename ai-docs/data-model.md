@@ -45,15 +45,16 @@ handed to the template and the PDF — never hardcode these):
 
 `[{ name, level }]` — `level` is a percentage string like `"90%"`.
 Rendered as bars on the page and in the PDF (parsed to an int for width).
-The user chose to keep the bars; a chips view of `stack.json.file` under
-them is planned for the separate visual pass.
+The user chose to keep the bars; `stack.json.file` is shown as chips
+below them.
 
 ## stack.json.file (array)
 
 `[{ group, items: [..] }]` — the grouped, current tech stack (Languages,
 Android, Multiplatform, Architecture, Product & monetization, AI, Backend &
-web, Quality & delivery, Earlier experience). Rendered as plain text under
-"My Story" for now, as a "Tech Stack" section in `/resume.pdf` and the
+web, Quality & delivery, Earlier experience). Rendered as chips under the
+skill bars (`#skill .stack-block`, styles in `assets/css/stack.css`; the
+last group is styled as secondary/dashed), as a "Tech Stack" section in `/resume.pdf` and the
 static docs, in `/llms.txt`, and served at `GET /api/stack`. Content was
 confirmed with the user (Dec 2026): Compose + Koin, KMP/CMP (Chaser:
 Android + iOS + Web, iOS part written by the user), Ktor/Retrofit,
