@@ -23,7 +23,8 @@ Raw fields:
 | `pdf` | Path to the manual "About Projects" PDF in `public/docs/` |
 | `pdf_cv` | Path to the manual CV PDF in `public/docs/` |
 | `experienceStartDate` | Career start date, e.g. `"2008-01-01"` (drives years-of-experience) |
-| `myStory` | Array of "About" paragraphs; may embed `"\n"` for line breaks and the token `{{years}}` |
+| `headline` | Role line, e.g. `"Lead Mobile Engineer (Android & Kotlin Multiplatform)"` — used in `<title>`/meta, hero subtitle, PDF header, `/llms.txt`, JSON-LD `jobTitle`, `/api/author` |
+| `myStory` | Array of "About" paragraphs (narrative only — the tech list lives in `stack.json.file`); may embed `"\n"` for line breaks and the token `{{years}}` |
 | `social` | `{ facebook, twitter, linkedin }` URLs |
 
 Fields **derived at load** (added by `lib/data.js`, present on the object
@@ -44,6 +45,21 @@ handed to the template and the PDF — never hardcode these):
 
 `[{ name, level }]` — `level` is a percentage string like `"90%"`.
 Rendered as bars on the page and in the PDF (parsed to an int for width).
+The user chose to keep the bars; a chips view of `stack.json.file` under
+them is planned for the separate visual pass.
+
+## stack.json.file (array)
+
+`[{ group, items: [..] }]` — the grouped, current tech stack (Languages,
+Android, Multiplatform, Architecture, Product & monetization, AI, Backend &
+web, Quality & delivery, Earlier experience). Rendered as plain text under
+"My Story" for now, as a "Tech Stack" section in `/resume.pdf` and the
+static docs, in `/llms.txt`, and served at `GET /api/stack`. Content was
+confirmed with the user (Dec 2026): Compose + Koin, KMP/CMP (Chaser:
+Android + iOS + Web, iOS part written by the user), Ktor/Retrofit,
+Firebase + RevenueCat/Billing, CameraX + ML Kit, Media3, Clean Arch /
+multi-module, CI/CD, tests, Room/SQLDelight + DataStore, AI APIs are
+client-side only, AI-assisted dev tools.
 
 ## works.json.file (array)
 
@@ -57,10 +73,14 @@ Each entry:
 | `position` | Role/title |
 | `logo` | Company logo image path |
 | `main_specialization`, `primary_functions` | Short descriptive lines |
+| `stack` | Tech used at that job (string) — PDFs only for now |
 | `projects` | Array of project objects (below) |
 
 Project object: `{ enable, name, title, content, image_main, demo_link,
-image_all, category: ["category-N", ...] }`. `enable` gates whether the
+image_all, category: ["category-N", ...], period?, tech? }` (`period`/`tech`
+come from the old 2023 AboutProjects PDF + the user's answers; recent AIBY
+projects have no `period` yet; WarInform, Cloudlet, Fortune Telling have no
+`tech`). `enable` gates whether the
 project shows in the portfolio grid / PDF; `category` values map to the
 portfolio filter (see below). `name` is the label (often prefixed `• `).
 
@@ -85,6 +105,11 @@ A PWA web app manifest (`name`, `short_name`, `icons`, `start_url`,
 
 - **Page** (`templates/index.ejs`): author, skills, works, educations,
   categories.
-- **PDF** (`lib/resumePdf.js`): author (incl. `myStory`), skills, works,
-  educations. Not categories/manifest.
+- **PDF** (`lib/resumePdf.js`): author (incl. `headline`, `myStory`),
+  skills, stack, works (incl. `stack`), educations. Not categories/manifest.
+- **Static docs** (`scripts/build-docs.js`, `npm run build:docs`): writes
+  `public/docs/DmitrievAlexeyCV.pdf` (same layout as `/resume.pdf`, dated)
+  and `DmitrievAlexeyAboutProjects.pdf` (every enabled project with
+  period/tech/link). **Re-run after any `data/` change** and commit the
+  PDFs. The 2023 originals are kept as `*_2023.pdf` (not linked).
 - **`/manifest*` route**: manifest only.

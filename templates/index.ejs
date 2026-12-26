@@ -16,7 +16,7 @@
     <!-- Open Graph  -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="<%-author.name%>">
-    <meta property="og:description" content="Author: <%-author.name%> - Mobile and Web Application Developer (Android, iOS, javaScript)">
+    <meta property="og:description" content="<%= author.name %> - <%= author.headline %>. Kotlin, Jetpack Compose, Kotlin Multiplatform (Android, iOS, Web).">
     <meta property="og:image" content="<%-author.site%>/<%-author.avatar%>">
     <meta property="og:url" content="<%-author.site%>">
     <meta property="og:site_name" content="<%-author.name%>">
@@ -24,12 +24,12 @@
     <meta property="fb:app_id" content="495871091062614">
     <!-- Open Graph -->
 
-    <title><%-author.name%> - Mobile and Web Application Developer (Personal Page)</title>
+    <title><%= author.name %> - <%= author.headline %></title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#37474F">
     <meta name="author" content="<%-author.name%>">
-    <meta name="description" content="<%-author.name%> - Mobile and Web Application Developer from <%-author.address%>. <%-author.experienceYears%>+ years building Android, iOS and web apps in Java, Kotlin, JavaScript, Node.js.">
-    <meta name="keywords" content="Android , Web, IOS, JavaScript, Developer, Application">
+    <meta name="description" content="<%= author.name %> - <%= author.headline %> from <%= author.address %>. <%= author.experienceYears %>+ years building Android, iOS and web apps: Kotlin, Jetpack Compose, Compose Multiplatform.">
+    <meta name="keywords" content="Android, Kotlin, Jetpack Compose, Kotlin Multiplatform, Compose Multiplatform, iOS, Mobile Engineer, Lead Developer">
 
     <!-- Canonical (consolidates www/non-www and any duplicate URLs) -->
     <link rel="canonical" href="<%-author.site%>">
@@ -132,7 +132,7 @@
                                                 <img src="images/i_square.jpg" loading="lazy"  alt="It's me">
                                             </div>
                                             <h3><%-author.name%></h3>
-                                            <h5 aria-level="4">Mobile and Web Application Developer</h5>
+                                            <h5 aria-level="4"><%= author.headline %></h5>
                                         </div>
                                     </li><!-- mini profile end-->
 
@@ -201,7 +201,7 @@
                         <div class="home-inner">
                             <div class="center-align home-content">
                                 <h1 class="home-title">Hello! I'm <%-author.name%> <!-- <span><%-author.name%></span>--></h1>
-                                <h2 class="home-subtitle">Mobile and Web Application developer from Minsk, Belarus</h2>
+                                <h2 class="home-subtitle"><%= author.headline %> from <%= author.address %></h2>
                                 <a href="#contact"class="hire-me-btn btn waves-effect waves-light btn-large cyan white-text regular-text" aria-label="Hire Me">
                                    Hire Me <i class="mdi-content-send left" aria-hidden="true"></i>
                                 </a>
@@ -247,6 +247,16 @@
                                 <% if (idx < author.myStory.length - 1) { %><br/><br/><% } %>
                                 <% }); %>
                             </p>
+
+                            <% if (stack && stack.length) { %>
+                            <!-- Tech stack (data/stack.json.file); plain text for now, chips come with the visual pass -->
+                            <h3 class="about-subtitle">Tech Stack</h3>
+                            <p class="tech-stack">
+                                <% stack.forEach(function(group, idx) { %>
+                                <strong><%= group.group %>:</strong> <%= group.items.join(', ') %><% if (idx < stack.length - 1) { %><br/><% } %>
+                                <% }); %>
+                            </p>
+                            <% } %>
 
 
                             <a href="<%-author.pdf%>" class="waves-effect waves-light btn-large cyan white-text"

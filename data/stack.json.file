@@ -1,0 +1,91 @@
+[
+  {
+    "group": "Languages",
+    "items": [
+      "Kotlin",
+      "Java",
+      "Swift",
+      "JavaScript",
+      "C/C++"
+    ]
+  },
+  {
+    "group": "Android",
+    "items": [
+      "Jetpack Compose",
+      "Coroutines & Flow",
+      "Koin",
+      "Room",
+      "DataStore",
+      "CameraX",
+      "ML Kit",
+      "Media3 / ExoPlayer"
+    ]
+  },
+  {
+    "group": "Multiplatform",
+    "items": [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Android, iOS & Web targets",
+      "Ktor",
+      "SQLDelight"
+    ]
+  },
+  {
+    "group": "Architecture",
+    "items": [
+      "Clean Architecture",
+      "MVVM / MVI",
+      "Multi-module",
+      "Dependency injection"
+    ]
+  },
+  {
+    "group": "Product & monetization",
+    "items": [
+      "Firebase (Analytics, Crashlytics, Remote Config)",
+      "A/B testing",
+      "RevenueCat",
+      "Google Play Billing",
+      "Subscriptions & paywalls"
+    ]
+  },
+  {
+    "group": "AI",
+    "items": [
+      "LLM API integration",
+      "Streaming answers",
+      "Image & music generation APIs",
+      "AI-assisted development (Claude Code, Cursor, Copilot)"
+    ]
+  },
+  {
+    "group": "Backend & web",
+    "items": [
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "AWS",
+      "Google Cloud"
+    ]
+  },
+  {
+    "group": "Quality & delivery",
+    "items": [
+      "Unit & UI tests",
+      "CI/CD",
+      "Store releases",
+      "Code review"
+    ]
+  },
+  {
+    "group": "Earlier experience",
+    "items": [
+      "Android TV / STB",
+      "Bluetooth LE, NFC, USB devices",
+      "RxJava, Dagger 2",
+      "J2EE (Spring, Hibernate)"
+    ]
+  }
+]

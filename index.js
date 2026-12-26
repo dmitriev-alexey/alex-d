@@ -106,6 +106,7 @@ app.get('/resume.pdf', function (request, response) {
     resumePdf.generateResumePdfBuffer({
         author: data.author,
         skills: data.skills,
+        stack: data.stack,
         works: data.works,
         educations: data.educations,
         generatedAt: generatedAt
@@ -137,6 +138,7 @@ app.get('/', function (request, response) {
     response.render("index", {
         author: data.author,
         skills: data.skills,
+        stack: data.stack,
         works: data.works,
         educations: data.educations,
         categories: data.categories
@@ -170,6 +172,7 @@ app.get('/api/author', function (req, res) {
     res.json({
         avatar: absUrl(req, a.avatar),
         name: a.name,
+        headline: a.headline,
         age: a.age,
         experienceYears: a.experienceYears,
         address: a.address,
@@ -191,6 +194,10 @@ app.get('/api/educations', function (req, res) {
     var list = JSON.parse(JSON.stringify(data.educations));
     list.forEach(function (e) { e.logo = absUrl(req, e.logo); });
     res.json(list);
+});
+
+app.get('/api/stack', function (req, res) {
+    res.json(data.stack);
 });
 
 app.get('/api/categories', function (req, res) {

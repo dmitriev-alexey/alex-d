@@ -32,6 +32,7 @@ lib/data.js              loads & enriches all content from data/ (once, at start
 lib/contacts.js          phone/email masking + obfuscation helpers
 lib/resumePdf.js         builds the résumé PDF (pdfmake) from the data
 lib/llmsTxt.js           builds the /llms.txt body from the data
+scripts/build-docs.js    regenerates public/docs/*.pdf from data (npm run build:docs)
 data/*.json.file         site content (NON-public — see gotchas)
 templates/index.ejs      the single rendered page
 templates/error404.ejs   404 page
@@ -41,7 +42,7 @@ ai-docs/                 detailed docs + navigation index
 
 Routes (all in `index.js`): `GET /` (page), `/resume.pdf` (generated PDF,
 no-cache), `/manifest*`, `/llms.txt`, `/sitemap*`, REST API
-`/api/{author,skills,educations,categories,works,projects}` (public, CORS
+`/api/{author,skills,stack,educations,categories,works,projects}` (public, CORS
 `*`, `no-store`, absolute image/PDF URLs, `?category=` filter on
 projects), API docs `/api-docs` (Swagger UI) + `/api/openapi.json`
 (Basic Auth if `SWAGGER_PASSWORD` is set), 404 fallthrough.
@@ -80,6 +81,13 @@ Render under Environment.
 - **The user asked NOT to edit the résumé data files casually.** `data/`
   edits happen only on explicit request. (Structural additions like
   `experienceStartDate` / `myStory` were done with explicit approval.)
+- **Static PDFs are generated, not hand-made.** `public/docs/DmitrievAlexeyCV.pdf`
+  and `DmitrievAlexeyAboutProjects.pdf` come from `npm run build:docs`;
+  after editing `data/` re-run it and commit the PDFs. The 2023 originals
+  are kept as `*_2023.pdf` (user asked to keep them on disk, unlinked).
+- **Role line = `author.headline`** — don't hardcode a job title in
+  templates/PDF/llms/JSON-LD. The tech list is `data/stack.json.file`
+  (grouped); skill bars stay in `skills.json.file` (user's choice).
 - **Dynamic fields** (computed in `lib/data.js`, don't hardcode): `age`
   and `experienceYears` from birth/`experienceStartDate` dates; the
   `{{years}}` token in `author.myStory` is resolved once and shared by
@@ -137,10 +145,19 @@ framework CSS (~130 KB off render-blocking); Lighthouse a11y pass (zoom
 restored, aria-label + contrast fixes → Accessibility 92); read-only REST
 API + Swagger UI for a mobile client (PR #1), Swagger moved before
 `express-minify` (hang fix), optional Basic Auth on the API docs, second
-`npm audit fix` (0 vulnerabilities).
+`npm audit fix` (0 vulnerabilities). New AIBY projects (DramaBay,
+DeepScope, Coin ID, Chaser) added; tech stack refreshed (Dec 2026):
+`headline`, new `myStory`, `stack.json.file`, per-job `stack`, per-project
+`period`/`tech`, `/api/stack`, regenerated CV/AboutProjects PDFs; fixed raw
+phone example in the OpenAPI `Author` schema.
 
 ## Open follow-ups (not done)
 
+- **Visual pass (agreed, not done):** stack chips under the skill bars
+  (currently plain text under "My Story"), `<strong>` group labels render
+  unbolded in the theme; theme logo still says "MAFIBAND".
+- Missing data to ask about: `period` for recent AIBY projects, `tech` for
+  WarInform / Cloudlet / Fortune Telling.
 - Font subsetting (unused Roboto weights, big SVG icon-font fallbacks).
 - Dead-code cleanup (`var ejs`, `ensureSecure`), unused static HTML in
   `public/` (`blog.html`, `single.html`, …).

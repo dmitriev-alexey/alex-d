@@ -1,59 +1,42 @@
 [
   {
+    "name": "Kotlin",
+    "level": "95%"
+  },
+  {
     "name": "Android",
+    "level": "95%"
+  },
+  {
+    "name": "Jetpack Compose",
     "level": "90%"
   },
   {
-    "name": "IOS",
-    "level": "30%"
+    "name": "Kotlin Multiplatform",
+    "level": "85%"
   },
   {
-    "name": "J2EE",
-    "level": "40%"
+    "name": "Compose Multiplatform",
+    "level": "80%"
   },
   {
     "name": "Java",
-    "level": "75%"
+    "level": "80%"
   },
   {
-    "name": "Kotlin",
-    "level": "85%"
+    "name": "iOS / Swift",
+    "level": "50%"
   },
   {
     "name": "JavaScript",
     "level": "50%"
   },
   {
-    "name": "Node.JS",
-    "level": "40%"
-  },
-  {
-    "name": "Wordpress",
-    "level": "25%"
-  },
-  {
-    "name": "HTML",
-    "level": "50%"
-  },
-  {
-    "name": "CSS",
-    "level": "35%"
-  },
-  {
-    "name": "Xamarin",
-    "level": "30%"
-  },
-  {
-    "name": "LibGDX",
-    "level": "25%"
-  },
-  {
-    "name": "Swift",
-    "level": "40%"
+    "name": "Node.js",
+    "level": "45%"
   },
   {
     "name": "C/C++",
     "level": "30%"
   }
-
 ]
