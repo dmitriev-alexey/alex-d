@@ -69,6 +69,18 @@ module.exports = {
                 }
             }
         },
+        '/api/stack': {
+            get: {
+                tags: ['Portfolio'],
+                summary: 'Стек технологий по группам',
+                responses: {
+                    200: {
+                        description: 'OK',
+                        content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/StackGroup' } } } }
+                    }
+                }
+            }
+        },
         '/api/works': {
             get: {
                 tags: ['Portfolio'],
@@ -118,9 +130,12 @@ module.exports = {
                 properties: {
                     avatar: { type: 'string', format: 'uri', example: 'https://alex-d.onrender.com/images/i_2018.jpg' },
                     name: { type: 'string', example: 'Alexey Dmitriev' },
-                    phone: { type: 'string', example: '+375 25 740 58 93' },
-                    email: { type: 'string', format: 'email' },
+                    headline: { type: 'string', example: 'Lead Mobile Engineer (Android & Kotlin Multiplatform)' },
                     age: { type: 'integer', example: 39 },
+                    experienceYears: { type: 'integer', example: 18 },
+                    phoneMasked: { type: 'string', example: '+375 25 *** ** 93', description: 'Сырые контакты не отдаются (анти-скрейпинг)' },
+                    emailMasked: { type: 'string', example: 'd*************@gmail.com' },
+                    myStory: { type: 'array', items: { type: 'string' } },
                     address: { type: 'string', example: 'Minsk, Belarus' },
                     site: { type: 'string', format: 'uri' },
                     pdf: { type: 'string', format: 'uri' },
@@ -154,6 +169,13 @@ module.exports = {
                     desc1: { type: 'string' }
                 }
             },
+            StackGroup: {
+                type: 'object',
+                properties: {
+                    group: { type: 'string', example: 'Multiplatform' },
+                    items: { type: 'array', items: { type: 'string', example: 'Compose Multiplatform' } }
+                }
+            },
             Category: {
                 type: 'object',
                 properties: {
@@ -172,6 +194,8 @@ module.exports = {
                     image_main: { type: 'string', format: 'uri' },
                     image_all: { type: 'string', format: 'uri' },
                     demo_link: { type: 'string', format: 'uri' },
+                    period: { type: 'string', example: '02.2020 - 02.2021', description: 'Есть не у всех проектов' },
+                    tech: { type: 'string', example: 'Kotlin, Jetpack Compose, Koin, Ktor' },
                     category: { type: 'array', items: { type: 'string', example: 'category-20' } },
                     company: { type: 'string', example: 'AIBY', description: 'Добавляется только в /api/projects' }
                 }
@@ -186,6 +210,7 @@ module.exports = {
                     logo: { type: 'string', format: 'uri' },
                     main_specialization: { type: 'string' },
                     primary_functions: { type: 'string' },
+                    stack: { type: 'string', example: 'Kotlin, Jetpack Compose, Kotlin Multiplatform' },
                     projects: { type: 'array', items: { $ref: '#/components/schemas/Project' } }
                 }
             }

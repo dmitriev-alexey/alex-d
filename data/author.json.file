@@ -1,6 +1,7 @@
 {
   "avatar": "images/i_2018.jpg",
   "name": "Alexey Dmitriev",
+  "headline": "Lead Mobile Engineer (Android & Kotlin Multiplatform)",
   "phone": "+375 25 740 58 93",
   "email": "dmitriew.alexej@gmail.com",
   "age": "1987-08-17",
@@ -10,10 +11,10 @@
   "pdf_cv": "docs/DmitrievAlexeyCV.pdf",
   "experienceStartDate": "2008-01-01",
   "myStory": [
-    "I'm a Mobile and Web Application developer. My experience is {{years}} years of creating web-based applications and applications for mobile devices.",
-    "Deep knowledge in the most of common technology:\n• Android (1.6 - 16 SDK, NDK 11r - JNI) Android Tv, Android Wear\n• iOS (8-9)\n• Web Service (J2EE and Node.Js)\n     J2EE - Struts, Facelets, Spring, Hibernate.\n     Node.Js - Express and others frameworks.\n     JavaScript - jQuery and others frameworks.\n• Experience in work with cloud platforms: Google App Engine, Parse, Heroku, DigitalOcean.\n• Experience in work with databases: SQLite, MS SQL, Oracle, MySQL, NeDB, GreenDao, ObjectBox, Realm, Room.\n• Experience in work with analytics: Google Analytics, Fabric, other.\n• Experience in work with Social API: FB, Instagram, Vk, Twitter and other.\n• Experience in work with game-frameworks AndEngine and LibGDX.",
-    "Experience in design and development large-scale distributed systems, as well as experience in management a small team (up to 5 people).",
-    "• Manager tools: Atlassian Jira, Trello, Redmine.\n• Methodologies: Agile, SCRUM."
+    "I'm a Lead Mobile Engineer with {{years}} years of experience building Android, iOS and web products - from IPTV, messengers and hardware-connected apps to AI-powered consumer apps with 1M+ installs.",
+    "My focus today is Kotlin everywhere: native Android with Jetpack Compose, and Kotlin Multiplatform / Compose Multiplatform - one shared codebase and UI for Android, iOS and Web.",
+    "I own the product end to end: architecture (Clean Architecture, MVVM/MVI, multi-module), AI API integration, subscriptions and paywalls, analytics and A/B tests, testing, CI/CD and store releases.",
+    "As a lead engineer I design architecture, review code, estimate and plan work, and mentor developers; I have led teams of up to 5 people. AI-assisted development (Claude Code, Cursor, Copilot) is part of my daily workflow."
   ],
   "social": {
     "facebook": "https://www.facebook.com/tut.bandit",

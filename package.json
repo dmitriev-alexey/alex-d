@@ -4,7 +4,8 @@
   "description": "My Node.js app site",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "build:docs": "node scripts/build-docs.js"
   },
   "dependencies": {
     "compression": "^1.7.3",

@@ -43,7 +43,7 @@ re-index the project quickly. Top-level memory is in the repo-root
 | `GET /llms.txt` | llms.txt site summary for LLMs (from `lib/llmsTxt.js`; no raw contacts). |
 | `GET /sitemap*` | `sitemap.xml`. |
 | `GET /api/author` | Public author fields; **masked contacts only** (`phoneMasked`/`emailMasked`), absolute `avatar`/`pdf`/`pdf_cv`. |
-| `GET /api/skills`, `/api/categories` | Data as-is. |
+| `GET /api/skills`, `/api/stack`, `/api/categories` | Data as-is. |
 | `GET /api/educations`, `/api/works` | Data with absolute logo/image URLs. |
 | `GET /api/projects[?category=…]` | Flat list of enabled projects across works, each with `company`; optional category filter. |
 | `GET /api/openapi.json` | Raw OpenAPI spec (Basic Auth if `SWAGGER_PASSWORD` set). |
