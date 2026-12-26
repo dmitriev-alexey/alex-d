@@ -66,6 +66,7 @@
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/contact-protect.css">
+    <link rel="stylesheet" href="assets/css/stack.css">
     <link rel="stylesheet" href="assets/css/a11y.css">
 
     <!--[if lt IE 9]>
@@ -248,17 +249,6 @@
                                 <% }); %>
                             </p>
 
-                            <% if (stack && stack.length) { %>
-                            <!-- Tech stack (data/stack.json.file); plain text for now, chips come with the visual pass -->
-                            <h3 class="about-subtitle">Tech Stack</h3>
-                            <p class="tech-stack">
-                                <% stack.forEach(function(group, idx) { %>
-                                <strong><%= group.group %>:</strong> <%= group.items.join(', ') %><% if (idx < stack.length - 1) { %><br/><% } %>
-                                <% }); %>
-                            </p>
-                            <% } %>
-
-
                             <a href="<%-author.pdf%>" class="waves-effect waves-light btn-large cyan white-text"
                                target="_blank" aria-label="Download Resume">
                                <i class="mdi-content-archive left"></i> Download Resume
@@ -375,6 +365,25 @@
                         <a class="btn-floating waves-effect waves-light btn-large cyan white-text go go-right"><i
                                 class="mdi-navigation-chevron-right "></i></a>
                     </div>
+
+                    <% if (stack && stack.length) { %>
+                    <!-- Tech stack chips (data/stack.json.file); styles: assets/css/stack.css -->
+                    <div class="stack-block">
+                        <h3 class="stack-heading">Tech Stack</h3>
+                        <div class="stack-grid">
+                            <% stack.forEach(function(group, idx) { %>
+                            <div class="stack-group<% if (idx === stack.length - 1) { %> stack-group--past<% } %>">
+                                <h4 class="stack-group-title"><%= group.group %></h4>
+                                <ul class="stack-chips" aria-label="<%= group.group %>">
+                                    <% group.items.forEach(function(item) { %>
+                                    <li class="stack-chip"><%= item %></li>
+                                    <% }); %>
+                                </ul>
+                            </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                    <% } %>
                 </div>
             </div>
             <!-- .container end -->
