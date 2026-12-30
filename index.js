@@ -72,6 +72,13 @@ app.use(minify());          // минимизация css и js
 // }));
 // app.use(minify);        // минимизация css и js
 
+// CORS для картинок: web-клиент на другом домене загружает их через fetch.
+// Должно стоять до serveStatic - после него запрос за файлом сюда не дойдёт.
+app.use('/images', function (req, res, next) {
+    res.header('Access-Control-Allow-Origin', '*');
+    next();
+});
+
 app.use(serveStatic(path.join(__dirname, 'public'), {
     maxAge: '183d',                                 // кэшируем  ресурсы на пол года
     setHeaders: setCustomCacheControl               // свой кэш контрол
