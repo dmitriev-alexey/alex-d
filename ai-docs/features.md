@@ -225,6 +225,8 @@ merged into `master`).
 - **Absolute URLs** for images/PDFs via `absUrl()`; this is why
   `app.set('trust proxy', true)` was added (Render terminates TLS).
 - **CORS `*`** + `Cache-Control: no-store` on all `/api/*`; OPTIONS → 204.
+  `/images/*` sends CORS `*` too (the web client loads pictures with
+  `fetch`), but keeps the normal static caching.
 - **Contacts:** `/api/author` returns only `phoneMasked`/`emailMasked`
   (decided when merging with master's anti-scraping work) plus
   `experienceYears` and `myStory`.

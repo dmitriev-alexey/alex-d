@@ -52,6 +52,7 @@ re-index the project quickly. Top-level memory is in the repo-root
 
 All `/api/*` responses: `Access-Control-Allow-Origin: *`, methods
 `GET, OPTIONS` (OPTIONS → 204), `Cache-Control: no-store`.
+`/images/*` also sends `Access-Control-Allow-Origin: *` (for the web client).
 
 ## Conventions to preserve
 

@@ -27,9 +27,10 @@ at boot. The API exists for an external (mobile) client.
    3. `/api-docs` → `swaggerAuth` + Swagger UI (mounted **before** minify —
       see features.md §10),
    4. `express-minify`,
-   5. `serve-static` on `public/` (183d max-age, HTML 1h),
-   6. `express-robots-txt`,
-   7. routes, then `/api` CORS/no-store middleware + API routes, then 404.
+   5. `/images` CORS header (must stay **before** `serve-static`),
+   6. `serve-static` on `public/` (183d max-age, HTML 1h),
+   7. `express-robots-txt`,
+   8. routes, then `/api` CORS/no-store middleware + API routes, then 404.
 4. Listens on `process.env.PORT || 6000`.
 
 All of this happens once. Requests never re-read the filesystem for
